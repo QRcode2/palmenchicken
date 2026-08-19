@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Palmen Chicken</title>
+
+<style>
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  text-align: center;
+  padding: 40px 20px;
+
+  position: relative;
+  overflow-x: hidden;
+
+  background: linear-gradient(-45deg, #000000, #0a0a0a, #111111, #000000);
+  background-size: 400% 400%;
+  animation: backgroundMove 12s ease infinite;
+}
+
+/* خلفية متحركة */
+@keyframes backgroundMove {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* ===== لمعة قوية ===== */
+body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+
+  width: 180%;
+  height: 100%;
+
+  pointer-events: none;
+
+  background: linear-gradient(
+    120deg,
+    transparent 0%,
+
+    rgba(120,0,0,0.05) 20%,
+    rgba(237,28,36,0.12) 40%,
+
+    rgba(237,28,36,0.20) 50%,
+    rgba(255,60,60,0.10) 55%,
+
+    rgba(180,0,10,0.12) 60%,
+    rgba(120,0,0,0.06) 70%,
+
+    transparent 100%
+  );
+
+  transform: translateX(-180%) skewX(-20deg);
+  animation: shimmerMove 3.2s linear infinite;
+
+  z-index: 0;
+}
+
+@keyframes shimmerMove {
+  0% { transform: translateX(-180%) skewX(-20deg); }
+  100% { transform: translateX(180%) skewX(-20deg); }
+}
+
+/* المحتوى فوق اللمعة */
+.container {
+  position: relative;
+  z-index: 2;
+  max-width: 500px;
+  margin: auto;
+}
+
+/* ===== LOGO ===== */
+.logo {
+  width:220px;
+  height:220px;
+  object-fit:cover;
+  border-radius:50%;
+  border:6px solid #ED1C24;
+
+  background:none;
+  padding:0;
+
+  transition: all 0.4s ease;
+
+  box-shadow:
+    0 10px 30px rgba(0,0,0,0.6),
+    0 0 30px rgba(237,28,36,0.6);
+}
+
+.logo:hover {
+  transform: scale(1.05) rotate(1deg);
+  box-shadow:
+    0 15px 40px rgba(0,0,0,0.8),
+    0 0 40px rgba(237,28,36,0.9);
+}
+
+h1 {
+  font-size:36px;
+  margin-bottom:5px;
+  color:#ffffff;
+}
+
+.subtitle {
+  font-size:18px;
+  color:#ccc;
+  margin-bottom:30px;
+}
+
+/* ===== BUTTONS ===== */
+.link-button {
+  position: relative;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:16px 20px;
+
+  background: linear-gradient(145deg, #ff4a52, #ed1c24, #b90f16);
+  color:black;
+
+  text-decoration:none;
+  font-size:18px;
+  border-radius:18px;
+  margin:14px auto;
+  max-width:420px;
+
+  overflow: hidden;
+
+  transition: all 0.35s ease;
+
+  border: 1px solid rgba(255,255,255,0.3);
+  outline: 1px solid rgba(0,0,0,0.4);
+
+  box-shadow:
+    0 10px 25px rgba(0,0,0,0.5),
+    inset 0 2px 6px rgba(255,255,255,0.35),
+    inset 0 -4px 8px rgba(0,0,0,0.3);
+}
+
+/* shine */
+.link-button::before {
+  content:"";
+  position:absolute;
+  top:0;
+  left:-100%;
+  width:70%;
+  height:100%;
+
+  background: linear-gradient(
+    120deg,
+    rgba(255,255,255,0) 0%,
+    rgba(255,255,255,0.55) 40%,
+    rgba(237,28,36,0.6) 50%,
+    rgba(200,200,200,0.6) 55%,
+    rgba(255,255,255,0.50) 60%,
+    rgba(255,255,255,0) 100%
+  );
+
+  transform: skewX(-25deg);
+  transition: 0.6s;
+}
+
+.link-button:hover::before {
+  left:150%;
+}
+
+.link-button:hover {
+  transform: translateY(-6px) scale(1.05);
+  box-shadow:
+    0 25px 50px rgba(0,0,0,0.85),
+    inset 0 3px 12px rgba(255,255,255,0.45);
+}
+
+.link-button:active {
+  transform: scale(0.96);
+}
+
+.link-button img {
+  width:22px;
+  height:22px;
+  margin-right:15px;
+  filter: brightness(0) invert(1);
+}
+
+.link-button span {
+  display:block;
+  width:100%;
+  text-align:center;
+  color:#fff;
+  font-weight:600;
+  white-space:nowrap;
+}
+
+/* ===== زر + (FAB) ===== */
+.vcard-btn {
+  position: fixed;
+  bottom: 25px;
+  left: 25px;
+
+  width: 65px;
+  height: 65px;
+  border-radius: 50%;
+
+  background: linear-gradient(145deg, #ff4a52, #ed1c24);
+  color: #fff;
+
+  font-size: 36px;
+  font-weight: bold;
+
+  border: none;
+  cursor: pointer;
+
+  display:flex;
+  align-items:center;
+  justify-content:center;
+
+  box-shadow:
+    0 12px 30px rgba(0,0,0,0.6),
+    inset 0 2px 6px rgba(255,255,255,0.35);
+
+  transition: 0.3s;
+
+  z-index: 9999; /* 🔥 فوق كل العناصر */
+}
+
+/* موبايل */
+@media (max-width: 768px) {
+  .vcard-btn {
+    bottom: 20px;
+    left: 20px;
+    z-index: 99999;
+  }
+}
+
+.vcard-btn:hover {
+  transform: scale(1.15);
+  box-shadow: 0 25px 55px rgba(0,0,0,0.9);
+}
+
+.vcard-btn:active {
+  transform: scale(0.95);
+}
+
+
+.button-icon {
+  position: absolute !important;
+  left: 20px !important;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 22px;
+  height: 22px;
+  margin: 0 !important;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+}
+.button-icon svg {
+  width: 22px;
+  height: 22px;
+  display: block;
+}
+
+
+@media (max-width: 768px) {
+  .link-button {
+    padding-left: 52px;
+    padding-right: 52px;
+  }
+  .button-icon {
+    left: 18px !important;
+  }
+}
+
+
+/* ===== LOGO SOFT GLOW ===== */
+.logo {
+  animation: logoGlow 3.6s ease-in-out infinite;
+}
+
+@keyframes logoGlow {
+  0%, 100% {
+    box-shadow:
+      0 10px 30px rgba(0,0,0,0.6),
+      0 0 22px rgba(237,28,36,0.45);
+  }
+  50% {
+    box-shadow:
+      0 10px 30px rgba(0,0,0,0.6),
+      0 0 34px rgba(237,28,36,0.72);
+  }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<img class="logo" src="./Palmen Chicken.png" alt="logo"/>
+
+<h1>Palmen Chicken</h1>
+<div class="subtitle"></div>
+
+<a class="link-button" href="https://www.instagram.com/palmenchicken?igsh=bHFiNjYybDNrdWw5&utm_source=qr" target="_blank">
+<span class="button-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.7" r="1.2" fill="currentColor"/></svg></span>
+<span>Instagram / إنستغرام</span>
+</a>
+
+<a class="link-button">
+<span class="button-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.7 21v-8h2.7l.4-3h-3.1V8.1c0-.9.3-1.5 1.6-1.5h1.7V3.9c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.5-4 4.1V10H8v3h2.6v8h3.1z"/></svg></span>
+<span>Facebook / فيسبوك</span>
+</a>
+
+<a class="link-button" href="https://www.tiktok.com/@palmenchicken?_r=1&_t=ZG-98xinGF9O3V" target="_blank">
+<span class="button-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M15.8 3h3.1c.2 1.5 1.1 2.7 2.5 3.5v3.1c-1.3-.1-2.5-.5-3.6-1.2v6.8c0 3.9-2.6 6.4-6.2 6.4-3.4 0-5.7-2.3-5.7-5.5 0-3.5 2.7-5.9 6.2-5.9.4 0 .8 0 1.2.1v3.2c-.4-.1-.8-.2-1.2-.2-1.7 0-2.9 1.1-2.9 2.7 0 1.4 1 2.5 2.4 2.5 1.6 0 2.4-1 2.4-2.8V3z"/></svg></span>
+<span>TikTok / تيك توك</span>
+</a>
+
+<a class="link-button" href="https://maps.app.goo.gl/gGB6csx7vhBWbMtk6?g_st=ipc" target="_blank">
+<span class="button-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.5A7 7 0 0 0 5 9.5c0 5.1 7 12 7 12s7-6.9 7-12a7 7 0 0 0-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg></span>
+<span>Location / الموقع</span>
+</a>
+
+<a class="link-button">
+<span class="button-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="m4 7 8 6 8-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span>
+<span>Email / البريد الإلكتروني</span>
+</a>
+
+<a class="link-button" href="https://wa.me/0000000000" target="_blank">
+<span class="button-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.5a9.5 9.5 0 0 0-8.2 14.3L2.5 21.5l4.9-1.3A9.5 9.5 0 1 0 12 2.5zm0 17a7.5 7.5 0 0 1-3.8-1l-.3-.2-2.9.8.8-2.8-.2-.3A7.5 7.5 0 1 1 12 19.5zm4.1-5.4c-.2-.1-1.3-.7-1.5-.8-.2-.1-.3-.1-.5.1l-.7.9c-.1.1-.2.1-.4 0-.2-.1-.9-.3-1.7-1-.6-.5-1-1.1-1.1-1.3-.1-.2 0-.3.1-.4l.4-.5c.1-.1.1-.2.2-.3 0-.1 0-.2-.1-.4l-.7-1.6c-.2-.4-.4-.3-.5-.3h-.4c-.1 0-.4.1-.6.3-.2.2-.8.8-.8 1.9s.8 2.2.9 2.3c.1.1 1.6 2.5 4 3.5.6.3 1.1.4 1.4.5.6.2 1.2.2 1.6.1.5-.1 1.3-.5 1.5-1 .2-.5.2-.9.1-1-.1-.1-.2-.1-.4-.2z"/></svg></span>
+<span>0000000000</span>
+</a>
+
+</div>
+
+<button class="vcard-btn" onclick="downloadVCard()">+</button>
+
+<script>
+function downloadVCard() {
+  const vCardData = `BEGIN:VCARD
+VERSION:3.0
+FN:Palmen Chicken
+ORG:Palmen Chicken
+TEL;TYPE=CELL:+0000000000
+EMAIL:Inannalandtrading@gmail.com
+URL:https://www.instagram.com/palmenchicken?igsh=bHFiNjYybDNrdWw5&utm_source=qr
+URL:https://www.tiktok.com/@palmenchicken?_r=1&_t=ZG-98xinGF9O3V
+END:VCARD`;
+
+  const blob = new Blob([vCardData], { type: "text/vcard" });
+  const link = document.createElement("a");
+
+  link.href = URL.createObjectURL(blob);
+  link.download = "Palmen_Chicken.vcf";
+
+  document.body.appendChild(link);
+  link.click();
+  document.body.removeChild(link);
+}
+</script>
+
+</body>
+</html>
